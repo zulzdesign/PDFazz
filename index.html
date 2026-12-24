@@ -10,15 +10,9 @@
 
   <!-- Browser tab icons -->
 
-  <link rel="icon" type="image/png" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-512.png">
-  
-  <link rel="icon" href="favicon.ico?v=2" sizes="any">
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=2">
-
-  <!-- Mobile / Installed shortcut icon -->
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -593,6 +587,9 @@
       busy = false; $('#save').disabled = false;
     };
     render();
+     if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }   
   </script>
 </body>
 <footer
